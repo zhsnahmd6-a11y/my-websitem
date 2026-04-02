@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0f2744">
+<title>منصة نور التعليمية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --p:#0f2744;--p2:#1a3c5e;--acc:#f0a500;--red:#e84545;--green:#22c55e;
+  --blue:#2563eb;--purple:#7c3aed;--bg:#f0f4f8;--card:#fff;
+  --text:#1a1a2e;--muted:#6b7a8d;--border:#e2e8f0;
+  --r:16px;--sh:0 4px 24px rgba(15,39,68,.10);--shlg:0 8px 40px rgba(15,39,68,.18);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text)}
+
+/* SCREENS */
+.scr{display:none;height:100dvh;flex-direction:column;overflow:hidden}
+.scr.on{display:flex}
+
+/* SPLASH */
+#splash{background:linear-gradient(145deg,#071828 0%,#0f2744 55%,#1a3c5e 100%);align-items:center;justify-content:center;position:relative;overflow:hidden}
+#splash::before{content:'';position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(240,165,0,.15) 0%,transparent 65%);top:-200px;right:-200px;border-radius:50%;animation:glow 6s ease-in-out infinite}
+#splash::after{content:'';position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(37,99,235,.12) 0%,transparent 65%);bottom:-150px;left:-100px;border-radius:50%;animation:glow 6s ease-in-out infinite 3s}
+@keyframes glow{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.15);opacity:.6}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+.splash-inner{position:relative;z-index:2;text-align:center;padding:32px 24px;animation:fadeUp .8s ease forwards}
+.logo-wrap{position:relative;display:inline-block;margin-bottom:24px}
+.logo-ring{position:absolute;inset:-10px;border-radius:50%;border:2px dashed rgba(240,165,0,.35);animation:spin 14s linear infinite}
+.logo-circle{width:110px;height:110px;background:linear-gradient(135deg,var(--acc),#ffcc44);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:52px;box-shadow:0 0 0 16px rgba(240,165,0,.15),0 0 0 32px rgba(240,165,0,.06)}
+.splash-title{font-size:42px;font-weight:900;color:#fff;letter-spacing:-1.5px;margin-bottom:4px}
+.splash-sub{font-size:15px;color:rgba(255,255,255,.55);margin-bottom:4px}
+.splash-by{font-size:12px;color:var(--acc);font-weight:700;margin-bottom:44px;letter-spacing:.6px}
+.role-row{display:flex;gap:14px;justify-content:center}
+.role-btn{background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.14);border-radius:22px;padding:26px 34px;cursor:pointer;transition:all .3s;min-width:132px;backdrop-filter:blur(10px)}
+.role-btn:hover{background:rgba(255,255,255,.16);border-color:var(--acc);transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.role-btn .ri{font-size:42px;display:block;margin-bottom:10px}
+.role-btn .rl{font-size:17px;font-weight:700;color:#fff}
+
+/* AUTH SCREEN */
+.auth-wrap{background:linear-gradient(145deg,#071828,#0f2744);height:100%;display:flex;align-items:center;justify-content:center;padding:24px}
+.auth-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:24px;padding:32px 24px;width:100%;max-width:360px;backdrop-filter:blur(14px);animation:fadeUp .5s ease}
+.auth-icon{font-size:48px;text-align:center;margin-bottom:12px}
+.auth-title{font-size:21px;font-weight:900;color:#fff;text-align:center;margin-bottom:5px}
+.auth-desc{font-size:13px;color:rgba(255,255,255,.5);text-align:center;margin-bottom:22px;line-height:1.6}
+.auth-field{width:100%;background:rgba(255,255,255,.09);border:1.5px solid rgba(255,255,255,.17);border-radius:11px;padding:13px 15px;font-size:15px;font-family:'Cairo',sans-serif;color:#fff;margin-bottom:11px;transition:border-color .2s}
+.auth-field::placeholder{color:rgba(255,255,255,.38)}
+.auth-field:focus{outline:none;border-color:var(--acc)}
+.auth-field-lg{font-size:20px;font-weight:700;text-align:center;letter-spacing:3px}
+.auth-select{width:100%;background:rgba(255,255,255,.09);border:1.5px solid rgba(255,255,255,.17);border-radius:11px;padding:13px 15px;font-size:14px;font-family:'Cairo',sans-serif;color:#fff;margin-bottom:11px;cursor:pointer}
+.auth-select option{color:#000;background:#fff}
+.google-btn{width:100%;background:#fff;border:none;border-radius:11px;padding:13px;font-size:14px;font-weight:700;font-family:'Cairo',sans-serif;color:#1a1a2e;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;transition:all .2s;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.google-btn:active{transform:scale(.98)}
+.google-btn img{width:20px;height:20px}
+.divider{display:flex;align-items:center;gap:10px;margin:10px 0}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.15)}
+.divider span{font-size:12px;color:rgba(255,255,255,.4)}
+.auth-back{color:rgba(255,255,255,.45);font-size:13px;text-align:center;margin-top:14px;cursor:pointer}
+.auth-back:hover{color:var(--acc)}
+
+/* TOP BAR */
+.topbar{padding:13px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:60;flex-shrink:0}
+.tb-logo{font-size:21px}
+.tb-title{font-size:16px;font-weight:700;color:#fff}
+.tb-right{display:flex;align-items:center;gap:8px}
+.tb-badge{font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px}
+.tb-av{width:33px;height:33px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;cursor:pointer;overflow:hidden;flex-shrink:0}
+.tb-av img{width:100%;height:100%;object-fit:cover}
+.back-btn{color:#fff;font-size:22px;cursor:pointer;line-height:1;padding:2px 4px}
+
+/* MAIN CONTENT */
+.main{flex:1;overflow-y:auto;overflow-x:hidden;padding:16px 14px 86px;-webkit-overflow-scrolling:touch}
+
+/* BOTTOM NAV */
+.bnav{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--border);display:flex;flex-shrink:0;box-shadow:0 -3px 14px rgba(0,0,0,.07);padding-bottom:env(safe-area-inset-bottom,0px)}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:9px 4px 7px;cursor:pointer;transition:all .2s;position:relative}
+.ni .ic{font-size:20px;margin-bottom:2px;transition:transform .2s}
+.ni .lb{font-size:10px;font-weight:600;color:var(--muted)}
+.ni.on .lb{color:var(--p)}
+.ni.on .ic{transform:scale(1.15)}
+.ni.on::after{content:'';position:absolute;top:0;left:20%;right:20%;height:3px;background:var(--acc);border-radius:0 0 4px 4px}
+
+/* CARDS */
+.card{background:var(--card);border-radius:var(--r);padding:16px;box-shadow:var(--sh);margin-bottom:12px;border:1px solid var(--border)}
+.hero-card{border-radius:var(--r);padding:20px 18px;color:#fff;margin-bottom:16px;position:relative;overflow:hidden}
+.hero-card::before{content:'';position:absolute;inset:0;background:rgba(0,0,0,.06)}
+.hero-greet{font-size:12px;opacity:.75;margin-bottom:2px}
+.hero-name{font-size:22px;font-weight:900;margin-bottom:6px}
+.hero-sub{font-size:12px;opacity:.7;line-height:1.5}
+.hero-badge{margin-top:12px;background:rgba(255,255,255,.15);display:inline-flex;align-items:center;gap:5px;padding:5px 13px;border-radius:20px;font-size:11px;font-weight:700;border:1px solid rgba(255,255,255,.2)}
+
+/* STAT GRID */
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.sc{background:var(--card);border-radius:var(--r);padding:14px 12px;box-shadow:var(--sh);border:1px solid var(--border);text-align:center;position:relative;overflow:hidden}
+.sc-bar{position:absolute;bottom:0;left:0;right:0;height:3px}
+.sc-num{font-size:24px;font-weight:900;color:var(--p)}
+.sc-lbl{font-size:11px;color:var(--muted);font-weight:500;margin-top:1px}
+
+/* SEC TITLE */
+.sec{font-size:15px;font-weight:700;color:var(--p);margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.sec::before{content:'';width:4px;height:18px;background:var(--acc);border-radius:4px;flex-shrink:0}
+
+/* ITEM CARD */
+.item{background:var(--card);border-radius:var(--r);padding:12px;box-shadow:var(--sh);margin-bottom:10px;border:1px solid var(--border);display:flex;align-items:center;gap:11px;cursor:pointer;transition:all .2s}
+.item:active{transform:scale(.98)}
+.item-thumb{width:60px;height:60px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.item-info{flex:1;min-width:0}
+.item-sub{font-size:10px;color:var(--acc);font-weight:700;margin-bottom:2px}
+.item-title{font-size:14px;font-weight:700;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item-meta{font-size:11px;color:var(--muted);display:flex;gap:7px;flex-wrap:wrap}
+.badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;white-space:nowrap;flex-shrink:0;align-self:flex-start}
+.b-live{background:#fef2f2;color:var(--red);border:1px solid #fecaca}
+.b-rec{background:#eff6ff;color:var(--blue);border:1px solid #bfdbfe}
+.b-new{background:#f0fdf4;color:var(--green);border:1px solid #bbf7d0}
+.b-book{background:#fdf4ff;color:var(--purple);border:1px solid #e9d5ff}
+.b-exam{background:#fef9ee;color:#d97706;border:1px solid #fde68a}
+
+/* TABS */
+.tabs{display:flex;gap:7px;overflow-x:auto;padding-bottom:3px;margin-bottom:13px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{background:#fff;border:1.5px solid var(--border);border-radius:20px;padding:6px 14px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;transition:all .2s;font-family:'Cairo',sans-serif}
+.tab.on{background:var(--p);border-color:var(--p);color:#fff}
+
+/* FORMS */
+.fg{margin-bottom:12px}
+.fl{font-size:13px;font-weight:700;color:var(--text);margin-bottom:5px;display:block}
+.fi{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:10px 13px;font-size:14px;font-family:'Cairo',sans-serif;color:var(--text);transition:border-color .2s;background:#fff}
+.fi:focus{outline:none;border-color:var(--p)}
+.fs{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:10px 13px;font-size:14px;font-family:'Cairo',sans-serif;color:var(--text);background:#fff;cursor:pointer}
+.fs:focus{outline:none;border-color:var(--p)}
+.fta{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:10px 13px;font-size:14px;font-family:'Cairo',sans-serif;color:var(--text);resize:none;min-height:80px}
+.fta:focus{outline:none;border-color:var(--p)}
+
+/* UPLOAD ZONE */
+.upzone{background:var(--card);border:2px dashed var(--border);border-radius:var(--r);padding:20px;text-align:center;cursor:pointer;transition:all .2s;margin-bottom:12px;position:relative}
+.upzone:hover{border-color:var(--p);background:rgba(15,39,68,.03)}
+.upzone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.up-icon{font-size:32px;margin-bottom:8px}
+.up-title{font-size:14px;font-weight:700;margin-bottom:3px}
+.up-desc{font-size:12px;color:var(--muted)}
+.up-progress{width:100%;height:6px;background:#e9eef5;border-radius:10px;margin-top:10px;overflow:hidden;display:none}
+.up-bar{height:100%;background:linear-gradient(90deg,var(--p),var(--blue));border-radius:10px;width:0;transition:width .3s}
+
+/* BUTTONS */
+.btn{width:100%;border:none;border-radius:11px;padding:13px;font-size:15px;font-weight:700;font-family:'Cairo',sans-serif;cursor:pointer;transition:all .2s;margin-bottom:9px}
+.btn:active{transform:scale(.98)}
+.btn-p{background:linear-gradient(135deg,var(--p),var(--blue));color:#fff;box-shadow:0 4px 14px rgba(15,39,68,.3)}
+.btn-a{background:linear-gradient(135deg,var(--acc),#ffaa00);color:var(--p);box-shadow:0 4px 14px rgba(240,165,0,.3)}
+.btn-pu{background:linear-gradient(135deg,#4c1d95,var(--purple));color:#fff}
+.btn-out{background:transparent;border:2px solid var(--p);color:var(--p)}
+.btn-d{background:transparent;border:2px solid var(--red);color:var(--red)}
+.btn-sm{width:auto;padding:8px 16px;font-size:13px;margin:0}
+
+/* QUIZ */
+.qhdr{color:#fff;padding:16px 16px 20px;flex-shrink:0}
+.qhdr-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.qhdr-title{font-size:14px;font-weight:700}
+.qhdr-sc{font-size:12px;background:rgba(255,255,255,.15);padding:3px 11px;border-radius:12px;font-weight:700}
+.qhdr-sub{font-size:12px;opacity:.75;margin-bottom:9px}
+.qbar-bg{background:rgba(255,255,255,.2);border-radius:10px;height:7px;overflow:hidden}
+.qbar-fill{background:var(--acc);height:100%;border-radius:10px;transition:width .5s}
+.qcard{background:var(--card);border-radius:var(--r);padding:17px;box-shadow:var(--sh);margin-bottom:12px}
+.qtag{font-size:11px;font-weight:700;color:var(--acc);margin-bottom:7px}
+.qtext{font-size:15px;font-weight:700;line-height:1.55;margin-bottom:14px}
+.choice{display:block;width:100%;background:var(--bg);border:2px solid var(--border);border-radius:11px;padding:11px 14px;font-size:14px;font-weight:600;color:var(--text);cursor:pointer;margin-bottom:8px;text-align:right;transition:all .2s;font-family:'Cairo',sans-serif}
+.choice:hover{border-color:var(--p);background:rgba(15,39,68,.05);color:var(--p)}
+.choice.cor{border-color:var(--green);background:#f0fdf4;color:var(--green)}
+.choice.wrg{border-color:var(--red);background:#fef2f2;color:var(--red)}
+.essay-ta{width:100%;border:2px solid var(--border);border-radius:11px;padding:12px;font-size:14px;font-family:'Cairo',sans-serif;resize:none;min-height:90px;color:var(--text)}
+.essay-ta:focus{outline:none;border-color:var(--p)}
+.res-card{background:linear-gradient(135deg,var(--p),var(--blue));border-radius:var(--r);padding:26px 18px;text-align:center;color:#fff;margin-bottom:12px;display:none}
+.res-icon{font-size:60px;margin-bottom:10px;display:block}
+.res-title{font-size:22px;font-weight:900;margin-bottom:5px}
+.res-score{font-size:38px;font-weight:900;color:var(--acc);margin:8px 0}
+.res-msg{font-size:13px;opacity:.8}
+
+/* CERT MODAL */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9000;align-items:center;justify-content:center;padding:16px}
+.modal-bg.on{display:flex}
+.cert-box{background:#fff;border-radius:20px;width:100%;max-width:420px;overflow:hidden;box-shadow:var(--shlg)}
+.cert-hdr{background:linear-gradient(135deg,#071828,#0f2744);padding:26px 20px;text-align:center;color:#fff}
+.cert-logo{font-size:38px;margin-bottom:7px}
+.cert-body{padding:24px 22px;text-align:center}
+.cert-stu{font-size:25px;font-weight:900;color:var(--p);margin-bottom:7px}
+.cert-lesson{font-size:13px;color:var(--muted);margin-bottom:18px;line-height:1.5}
+.cert-scores{display:flex;justify-content:center;gap:16px;margin-bottom:18px}
+.cert-sc-box{background:var(--bg);border-radius:11px;padding:10px 18px;text-align:center}
+.cert-sc-num{font-size:22px;font-weight:900;color:var(--p)}
+.cert-sc-lbl{font-size:10px;color:var(--muted)}
+.cert-sign{font-size:12px;color:var(--muted);margin-bottom:3px}
+.cert-name{font-size:15px;font-weight:700;color:var(--acc)}
+.cert-foot{background:var(--bg);padding:11px 18px;display:flex;gap:9px}
+
+/* TEACHER */
+.t-hero{border-radius:var(--r);padding:18px;color:#fff;margin-bottom:16px;position:relative;overflow:hidden}
+.t-hero::after{content:'👨‍🏫';position:absolute;left:14px;bottom:6px;font-size:68px;opacity:.11}
+.tsn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.tsc{background:var(--card);border-radius:var(--r);padding:13px;box-shadow:var(--sh);border:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.tsc-ic{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.tsc-n{font-size:20px;font-weight:900;color:var(--p)}
+.tsc-l{font-size:11px;color:var(--muted)}
+.qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:16px}
+.qa{background:var(--card);border-radius:var(--r);padding:14px 10px;text-align:center;box-shadow:var(--sh);border:1px solid var(--border);cursor:pointer;transition:all .2s}
+.qa:active{transform:scale(.97)}
+.qa-ic{font-size:26px;margin-bottom:7px}
+.qa-lb{font-size:12px;font-weight:700}
+.chart-row{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.chart-lbl{font-size:12px;font-weight:600;width:58px;text-align:right;flex-shrink:0}
+.chart-bg{flex:1;background:#e9eef5;border-radius:20px;height:20px;overflow:hidden}
+.chart-fill{height:100%;border-radius:20px;display:flex;align-items:center;padding-right:8px;font-size:10px;font-weight:700;color:#fff;transition:width 1s ease}
+.chart-val{font-size:11px;font-weight:700;color:var(--p);width:34px;flex-shrink:0}
+.rank-item{background:var(--card);border-radius:11px;padding:11px 14px;box-shadow:var(--sh);border:1px solid var(--border);margin-bottom:9px;display:flex;align-items:center;gap:10px}
+.rn{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0}
+.r1{background:var(--acc);color:#fff}.r2{background:#e2e8f0;color:#64748b}.r3{background:#fed7aa;color:#c2410c}.rN{background:var(--bg);color:var(--muted)}
+
+/* FILE ITEM */
+.file-item{background:var(--card);border-radius:11px;padding:12px;box-shadow:var(--sh);border:1px solid var(--border);margin-bottom:9px;display:flex;align-items:center;gap:10px}
+.file-ic{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.file-name{font-size:14px;font-weight:700;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px}
+.file-meta{font-size:11px;color:var(--muted)}
+.file-del{background:none;border:1px solid #fecaca;border-radius:8px;padding:5px 10px;font-size:12px;color:var(--red);cursor:pointer;font-family:'Cairo',sans-serif;flex-shrink:0}
+
+/* NOTIF */
+.notif{position:fixed;top:14px;left:12px;right:12px;background:var(--p);color:#fff;border-radius:var(--r);padding:12px 15px;font-size:14px;font-weight:600;box-shadow:var(--shlg);z-index:9999;transform:translateY(-120px);transition:transform .45s cubic-bezier(.34,1.56,.64,1);display:flex;align-items:center;gap:9px}
+.notif.on{transform:translateY(0)}
+.loader{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:8888;align-items:center;justify-content:center}
+.loader.on{display:flex}
+.loader-spin{width:44px;height:44px;border:4px solid rgba(255,255,255,.2);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
+.live-dot{display:inline-block;width:7px;height:7px;background:var(--red);border-radius:50%;margin-right:3px;animation:blink 1.2s ease-in-out infinite}
+.watermark{text-align:center;padding:12px;font-size:11px;color:var(--muted);font-weight:600}
+.watermark span{color:var(--acc)}
+.empty-state{text-align:center;padding:28px 16px;color:var(--muted)}
+.empty-state .em-ic{font-size:44px;margin-bottom:10px}
+.empty-state .em-txt{font-size:14px;font-weight:600}
+.empty-state .em-sub{font-size:12px;margin-top:4px}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader"><div class="loader-spin"></div></div>
+
+<!-- NOTIF -->
+<div class="notif" id="notif"><span id="nIcon">✅</span><span id="nText"></span></div>
+
+<!-- CERTIFICATE MODAL -->
+<div class="modal-bg" id="certModal">
+  <div class="cert-box">
+    <div class="cert-hdr">
+      <div class="cert-logo">🌟</div>
+      <h2 style="font-size:19px;font-weight:900;margin-bottom:3px">شهادة إتمام</h2>
+      <p style="font-size:12px;opacity:.65">منصة نور التعليمية</p>
+    </div>
+    <div class="cert-body">
+      <p style="font-size:12px;color:var(--muted);margin-bottom:5px">هذه الشهادة تُمنح لـ</p>
+      <div class="cert-stu" id="cStu">—</div>
+      <div class="cert-lesson" id="cLesson">—</div>
+      <div class="cert-scores">
+        <div class="cert-sc-box"><div class="cert-sc-num" id="cScore">—</div><div class="cert-sc-lbl">صح من الكل</div></div>
+        <div class="cert-sc-box"><div class="cert-sc-num" id="cPct">—</div><div class="cert-sc-lbl">النسبة</div></div>
+        <div class="cert-sc-box"><div class="cert-sc-num" id="cGrade">—</div><div class="cert-sc-lbl">التقدير</div></div>
+      </div>
+      <hr style="border:none;border-top:1px dashed var(--border);margin:0 0 16px">
+      <div class="cert-sign">إشراف وتطوير</div>
+      <div class="cert-name">✦ حسن أحمد عز ✦</div>
+    </div>
+    <div class="cert-foot">
+      <button class="btn btn-p btn-sm" style="flex:1" onclick="printCert()">🖨️ طباعة</button>
+      <button class="btn btn-out btn-sm" style="flex:1" onclick="closeCert()">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SPLASH ========== -->
+<div class="scr on" id="splash">
+  <div class="splash-inner">
+    <div class="logo-wrap">
+      <div class="logo-ring"></div>
+      <div class="logo-circle">🌟</div>
+    </div>
+    <div class="splash-title">منصة نور</div>
+    <div class="splash-sub">المنصة التعليمية المتكاملة</div>
+    <div class="splash-by">✦ تصميم وتطوير: حسن أحمد عز ✦</div>
+    <div style="font-size:13px;color:rgba(255,255,255,.55);margin-bottom:16px">اختر دورك للبدء</div>
+    <div class="role-row">
+      <div class="role-btn" onclick="goAuth('student')"><span class="ri">🎓</span><div class="rl">طالب</div></div>
+      <div class="role-btn" onclick="goAuth('teacher')"><span class="ri">👨‍🏫</span><div class="rl">مدرس</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== AUTH ========== -->
+<div class="scr" id="authScr">
+  <div class="auth-wrap">
+    <div class="auth-card" id="authCard">
+      <!-- filled by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ========== STUDENT APP ========== -->
+<div class="scr" id="stuApp">
+  <!-- HOME -->
+  <div id="sh-home" style="display:flex;flex-direction:column;height:100%">
+    <div class="topbar" style="background:var(--p)">
+      <div class="tb-logo">🌟</div>
+      <div class="tb-title">منصة نور</div>
+      <div class="tb-right">
+        <span class="tb-badge" style="background:rgba(240,165,0,.2);color:var(--acc);border:1px solid rgba(240,165,0,.3)">طالب</span>
+        <div class="tb-av" id="sAv" style="background:var(--acc);color:var(--p)">ح</div>
+      </div>
+    </div>
+    <div class="main">
+      <div class="hero-card" style="background:linear-gradient(135deg,var(--p) 0%,#1e5fa8 100%)">
+        <div style="position:relative;z-index:1">
+          <div class="hero-greet">أهلاً وسهلاً 👋</div>
+          <div class="hero-name" id="sHeroName">—</div>
+          <div class="hero-sub" id="sHeroSub">جاهز للتعلم اليوم؟</div>
+          <div class="hero-badge" id="sHeroId">🪪 —</div>
+        </div>
+        <div style="position:absolute;left:14px;bottom:8px;font-size:64px;opacity:.10">📚</div>
+      </div>
+      <div class="sg">
+        <div class="sc"><div class="sc-bar" style="background:var(--blue)"></div><div class="sc-num" id="sst1">0</div><div class="sc-lbl">درس مشاهَد</div></div>
+        <div class="sc"><div class="sc-bar" style="background:var(--acc)"></div><div class="sc-num" id="sst2">—</div><div class="sc-lbl">معدل الاختبارات</div></div>
+        <div class="sc"><div class="sc-bar" style="background:var(--red)"></div><div class="sc-num" id="sst3">0</div><div class="sc-lbl">اختبار مكتمل</div></div>
+        <div class="sc"><div class="sc-bar" style="background:var(--green)"></div><div class="sc-num" id="sst4">0</div><div class="sc-lbl">شهادة</div></div>
+      </div>
+      <div class="sec">📡 البث المباشر الآن</div>
+      <div id="sLiveArea"><div class="empty-state"><div class="em-ic">📡</div><div class="em-txt">لا يوجد بث مباشر حالياً</div></div></div>
+      <div class="sec">🎬 أحدث الدروس</div>
+      <div id="sRecentLessons"><div class="empty-state"><div class="em-ic">🎬</div><div class="em-txt">لا توجد دروس بعد</div><div class="em-sub">انتظر المدرس يضيف دروس</div></div></div>
+      <div class="watermark">© منصة نور التعليمية | <span>حسن أحمد عز</span></div>
+    </div>
+  </div>
+  <!-- LESSONS -->
+  <div id="sh-lessons" style="display:none;flex-direction:column;height:100%">
+    <div class="topbar" style="background:var(--p)"><div class="tb-logo">🎬</div><div class="tb-title">الدروس</div><div class="tb-av" id="sAv2" style="background:var(--acc);color:var(--p)">ح</div></div>
+    <div class="main">
+      <div class="tabs" id="sTabs"></div>
+      <div id="sLessonsArea"><div class="empty-state"><div class="em-ic">🎬</div><div class="em-txt">لا توجد دروس بعد</div></div></div>
+      <div class="watermark">© منصة نور | <span>حسن أحمد عز</span></div>
+    </div>
+  </div>
+  <!-- FILES -->
+  <div id="sh-files" style="display:none;flex-direction:column;height:100%">
+    <div class="topbar" style="background:var(--p)"><div class="tb-logo">📚</div><div class="tb-title">الملفات والكتب</div><div class="tb-av" id="sAv3" style="background:var(--acc);color:var(--p)">ح</div></div>
+    <div class="main">
+      <div class="tabs" id="sFileTabs">
+        <button class="tab on" onclick="filterFiles(this,'all')">الكل</button>
+        <button class="tab" onclick="filterFiles(this,'book')">📘 كتب</button>
+        <button class="tab" onclick="filterFiles(this,'review')">📝 مراجعات</button>
+        <button class="tab" onclick="filterFiles(this,'exam')">📄 امتحانات</button>
+        <button class="tab" onclick="filterFiles(this,'note')">📋 ملازم</button>
+      </div>
+      <div id="sFilesArea"><div class="empty-state"><div class="em-ic">📚</div><div class="em-txt">لا توجد ملفات بعد</div><div class="em-sub">ينتظر المدرس يرفع ملفات</div></div></div>
+      <div class="watermark">© منصة نور | <span>حسن أحمد عز</span></div>
+    </div>
+  </div>
+  <!-- QUIZ LIST -->
+  <div id="sh-quiz" style="display:none;flex-direction:column;height:100%">
+    <div class="topbar" style="background:var(--p)"><div class="tb-logo">📝</div><div class="tb-title">الاختبارات</div><div class="tb-av" id="sAv4" style="background:var(--acc);color:var(--p)">ح</div></div>
+    <div class="main">
+      <div class="sec">اختبارات متاحة</div>
+      <div id="sQuizList"><div class="empty-state"><div class="em-ic">📝</div><div class="em-txt">لا توجد اختبارات بعد</div></div></div>
+      <div class="sec" style="margin-top:6px">🏆 نتائجي</div>
+      <div id="sQuizHistory"><div class="empty-state"><div class="em-ic">📊</div><div class="em-txt">لم تجرِ أي اختبار بعد</div></div></div>
+      <div class="watermark">© منصة نور | <span>حسن أحمد عز</span></div>
+    </div>
+  </div>
+  <!-- PROFILE -->
+  <div id="sh-profile" style="display:none;flex-direction:column;height:100%">
+    <div class="topbar" style="background:var(--p)"><div class="tb-logo">👤</div><div class="tb-title">حسابي</div><div style="width:33px"></div></div>
+    <div class="main">
+      <div class="hero-card" style="background:linear-gradient(135deg,var(--p),#1e5fa8);text-align:center;padding:24px 16px">
+        <div style="position:relative;z-index:1">
+          <div id="sProfAv" style="width:72px;height:72px;background:var(--acc);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:var(--p);margin:0 auto 11px;border:4px solid rgba(255,255,255,.25);overflow:hidden">ح</div>
+          <div class="hero-name" id="sProfName">—</div>
+          <div class="hero-badge" id="sProfId">🪪 —</div>
+        </div>
+      </div>
+      <div class="sg" style="margin-top:12px">
+        <div class="sc"><div class="sc-num" id="sp1">0</div><div class="sc-lbl">درس</div></div>
+        <div class="sc"><div class="sc-num" id="sp2">0</div><div class="sc-lbl">اختبار</div></div>
+        <div class="sc"><div class="sc-num" id="sp3">—</div><div class="sc-lbl">معدل</div></div>
+        <div class="sc"><div class="sc-num" id="sp4">0</div><div class="sc-lbl">شهادة</div></div>
+      </div>
+      <div class="card">
+        <div class="sec" style="margin-bottom:0">معلوماتي</div>
+        <div style="border-bottom:1px solid var(--border);padding:11px 0;display:flex;justify-content:space-between"><span style="font-size:13px;color:var(--muted)">🪪 رقم ID</span><span style="font-size:13px;font-weight:700" id="spId">—</span></div>
+        <div style="border-bottom:1px solid var(--border);padding:11px 0;display:flex;justify-content:space-between"><span style="font-size:13px;color:var(--muted)">📚 المرحلة</span><span style="font-size:13px;font-weight:700" id="spGrade">—</span></div>
+        <div style="border-bottom:1px solid var(--border);padding:11px 0;display:flex;justify-content:space-between"><span style="font-size:13px;color:var(--muted)">🏫 الصف</span><span style="font-size:13px;font-weight:700" id="spClass">—</span></div>
+        <div style="padding:11px 0;display:flex;justify-content:space-between"><span style="font-size:13px;color:var(--muted)">📅 تاريخ التسجيل</span><span style="font-size:13px;font-weight:700" id="spDate">—</span></div>
+      </div>
+      <div class="card">
+        <div class="sec" style="margin-bottom:12px">🏅 شهاداتي</div>
+        <div id="spCerts"><div style="text-align:center;color:var(--muted);font-size:13px;padding:10px">لا توجد شهادات بعد</div></div>
+      </div>
+      <button class="btn btn-d" onclick="signOut()">تسجيل الخروج</button>
+      <div class="watermark">© منصة نور التعليمية<br><span>تصميم وتطوير: حسن أحمد عز</span></div>
+    </div>
+  </div>
+  <!-- STU NAV -->
+  <div class="bnav" id="sNav">
+    <div class="ni on" onclick="stuTab('home')"><div class="ic">🏠</div><div class="lb">الرئيسية</div></div>
+    <div class="ni" onclick="stuTab('lessons')"><div class="ic">🎬</div><div class="lb">الدروس</div></div>
+    <div class="ni" onclick="stuTab('files')"><div class="ic">📚</div><div class="lb">الملفات</div></div>
+    <div class="ni" onclick="stuTab('quiz')"><div class="ic">📝</div><div class="lb">اختبارات</div></div>
+    <div class="ni" onclick="stuTab('profile')"><div class="ic">👤</div><div class="lb">حسابي</div></div>
+  </div>
+</div>
+
+<!-- QUIZ ACTIVE -->
+<div class="scr" id="quizActive">
+  <div class="qhdr" style="background:linear-gradient(135deg,var(--p),var(--blue));flex-shrink:0">
+    <div class="qhdr-row">
+      <div class="qhdr-title" id="qa-title">اختبار</div>
+      <div class="qhdr-sc" id="qa-sc">✅0 ❌0</div>
+    </div>
+    <div class="qhdr-sub">السؤال <span id="qa-num">1</span> من <span id="qa-tot">30</span></div>
+    <div class="qbar-bg"><div class="qbar-fill" id="qa-bar" style="width:0%"></div></div>
+  </div>
+  <div class="main">
+    <div id="qa-mc">
+      <div class="qcard">
+        <div class="qtag" id="qa-tag">سؤال اختياري</div>
+        <div class="qtext" id="qa-q">—</div>
+        <div id="qa-choices"></div>
+      </div>
+    </div>
+    <div id="qa-essay" style="display:none">
+      <div class="qcard">
+        <div class="qtag">سؤال مقالي</div>
+        <div class="qtext" id="qa-eq">—</div>
+        <textarea class="essay-ta" id="qa-eans" placeholder="اكتب إجابتك هنا..."></textarea>
+      </div>
+    </div>
+    <div class="res-card" id="qa-res">
+      <span class="res-icon" id="r-ic">🏆</span>
+      <div class="res-title" id="r-title">أداء رائع!</div>
+      <div class="res-score" id="r-score">—</div>
+      <div class="res-msg" id="r-msg">—</div>
+      <div style="margin-top:18px;display:flex;gap:9px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-a btn-sm" onclick="openCert()">🎓 شهادتي</button>
+        <button class="btn btn-sm" style="background:rgba(255,255,255,.15);color:#fff;border:none" onclick="stuTab('quiz')">إغلاق</button>
+      </div>
+    </div>
+    <button class="btn btn-p" id="qa-next" onclick="nextQ()">التالي ←</button>
+    <div class="watermark">© منصة نور | <span>حسن أحمد عز</span></div>
+  </div>
+</div>
+
+<!-- ========== TEACHER APP ========== -->
+<div class="scr" id="tchApp">
+  <div id="th-home" style="display:flex;flex-direction:column;height:100%">
+    <div class="topbar" style="background:linear-gradient(135deg,#3b0764,#4c1d95)">
+      <div class="tb-logo">👨‍🏫</div><div class="tb-title">لوحة المدرس</div>
+      <div class="tb-right">
+        <span class="tb-badge" style="background:rgba(196,181,253,.2);color:#e9d5ff;border:1px solid rgba(196,181,253,.3)">مدرس</span>
+        <div class="tb-av" id="tAv" style="background:#7c3aed;color:#fff">م</div>
+      </div>
+    </div>
+    <div class="main">
+      <div class="t-hero" style="background:linear-gradient(135deg,#3b0764,#7c3aed)">
+        <div style="position:relative;z-index:1">
+          <div style="font-size:17px;font-weight:900;margin-bottom:3px">أهلاً <span id="tHeroName">الأستاذ</span> 👋</div>
+          <div style="font-size:13px;opacity:.75">أضف المحتوى وتابع الطلاب بسهولة</div>
+        </div>
+      </div>
+      <div class="tsn">
+        <div class="tsc"><div class="tsc-ic" style="background:#eff6ff">🎓</div><div><div class="tsc-n" id="tStuN">0</div><div class="tsc-l">طالب</div></div></div>
+        <div class="tsc"><div class="tsc-ic" style="background:#fdf4ff">🎬</div><div><div class="tsc-n" id="tLesN">0</div><div class="tsc-l">درس</div></div></div>
+        <div class="tsc"><div class="tsc-ic" style="background:#f0fdf4">📁</div><div><div class="tsc-n" id="tFilN">0</div><div class="tsc-l">ملف</div></div></div>
+        <div class="tsc"><div class="tsc-ic" style="background:#fef2f2">📝</div><div><div class="tsc-n" id="tQzN">0</div><div class="tsc-l">اختبار</div></div></div>
+      </div>
+      <div class="sec">⚡ إجراءات سريعة</div>
+      <div class="qa-grid">
+        <div class="qa" onclick="tchTab('addLesson')"><div class="qa-ic">🎬</div><div class="qa-lb">درس جديد</div></div>
+        <div class="qa" onclick="tchTab('addFile')"><div class="qa-ic">📁</div><div class="qa-lb">رفع ملف</div></div>
+        <div class="qa" onclick="tchTab('addQuiz')"><div class="qa-ic">📝</div><div class="qa-lb">اختبار جديد</div></div>
+        <div class="qa" onclick="tchTab('analytics')"><div class="qa-ic">📊</div><div class="qa-lb">التحليلات</div></div>
+        <div class="qa" onclick="tchTab('students')"><div class="qa-ic">🏆</div><div class="qa-lb">الطلاب</div></div>
+        <div class="qa" onclick="tchTab('grades')"><div class="qa-ic">✏️</div><div class="qa-lb">التقييمات</div></div>
+      </div>
+      <div class="watermark">© منصة نور | <span>حسن أحمد عز</span></div>
+    </div>
+  </div>
+
+  <!-- ADD LESSON -->
+  <div id="th-addLesson" style="display:none;flex-direction:column;height:100%">
+    <div class="topbar" style="background:linear-gradient(135deg,#3b0764,#4c1d95)"><div class="back-btn" onclick="tchTab('home')">←</div><div class="tb-title">درس جديد</div><div class="tb-logo">🎬</div></div>
+    <div class="main">
+      <div class="card">
+        <div class="sec">بيانات الدرس</div>
+        <div class="fg"><label class="fl">عنوان الدرس *</label><input class="fi" id="ln-t" type="text" placeholder="مثال: المعادلات التربيعية — حصة 1"/></div>
+        <div class="fg"><label class="fl">المادة *</label><select class="fs" id="ln-sub"></select></div>
+        <div class="fg"><label class="fl">المرحلة *</label>
+          <select class="fs" id="ln-stage" onchange="updateClassOpts('ln-stage','ln-cls')">
+            <option value="primary">ابتدائي</option><option value="prep">إعدادي</option><option value="sec">ثانوي</option>
+          </select>
+        </div>
+        <div class="fg"><label class="fl">الصف *</label><select class="fs" id="ln-cls"></select></div>
+        <div class="fg"><label class="fl">نوع الدرس</label>
+          <select class="fs" id="ln-type"><option value="recorded">مسجل (يوتيوب)</option><option value="live">بث مباشر</option></select>
+        </div>
+        <div class="fg"><label class="fl">رابط الفيديو *</label><input class="fi" id="ln-url" type="url" placeholder="https://youtube.com/..."/></div>
+        <div class="fg"><label class="fl">وصف مختصر</label><textarea class="fta" id="ln-desc" placeholder="اشرح ما يغطيه الدرس..."></textarea></div>
+      </div>
+      <button class="btn btn-pu" onclick="saveLesson()">🚀 نشر الدرس</button>
+      <div class="watermark">© منصة نور | <span>حسن أحمد عز</span></div>
+    </div>
+  </div>
+
+  <!-- ADD FILE -->
+  <div id="th-addFile" style="display:none;flex-direction:column;height:100%">
+    <div class="topbar" style="background:linear-gradient(135deg,#3b0764,#4c1d95)"><div class="back-btn" onclick="tchTab('home')">←</div><div class="tb-title">رفع ملف</div><div class="tb-logo">📁</div></div>
+    <div class="main">
+      <div class="card">
+        <div class="sec">رفع الملف</div>
+        <div class="upzone" id="upZone">
+          <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.png,.jpeg" onchange="handleFileSelect(this)"/>
+          <div class="up-icon">📄</div>
+          <div class="up-title">اضغط لاختيار ملف من موبايلك</div>
+          <div class="up-desc">PDF • Word • PowerPoint • صور</div>
+          <div class="up-progress" id="upProg"><div class="up-bar" id="upBar"></div></div>
+          <div id="upFileName" style="margin-top:8px;font-size:13px;font-weight:700;color:var(--p)"></div>
+        </div>
+        <div class="fg"><label class="fl">اسم الملف *</label><input class="fi" id="fi-name" type="text" placeholder="مثال: مراجعة نهائية رياضيات"/></div>
+        <div class="fg"><label class="fl">نوع الملف</label>
+          <select class="fs" id="fi-type">
+            <option value="book">📘 كتاب</option>
+            <option value="review">📝 مراجعة</option>
+            <option value="exam">📄 امتحان سابق</option>
+            <option value="note">📋 ملزمة / ملاحظات</option>
+          </select>
+        </div>
+        <div class="fg"><label class="fl">المادة</label><select class="fs" id="fi-sub"></select></div>
+        <div class="fg"><label class="fl">المرحلة</label>
+          <select class="fs" id="fi-stage" onchange="updateClassOpts('fi-stage','fi-cls')">
+            <option value="primary">ابتدائي</option><option value="prep">إعدادي</option><option value="sec">ثانوي</option>
+          </select>
+        </div>
+        <div class="fg"><label class="fl">الصف</label><select class="fs" id="fi-cls"></select></div>
+        <div class="fg"><label class="fl">رابط مباشر (بديل للرفع)</label><input class="fi" id="fi-url" type="url" placeholder="https://drive.google.com/..."/></div>
+      </div>
+      <button class="btn btn-pu" onclick="saveFile()">📁 نشر الملف</button>
+      <div class="watermark">© منصة نور | <span>حسن أحمد عز</span></div>
+    </div>
+  </div>
+
+  <!-- ADD QUIZ -->
+  <div id="th-addQuiz" style="display:none;flex-direction:column;height:100%">
+    <div class="topbar" style="background:linear-gradient(135deg,#3b0764,#4c1d95)"><div class="back-btn" onclick="tchTab('home')">←</div><div class="tb-title">اختبار جديد</div><div class="tb-logo">📝</div></div>
+    <div class="main">
+      <div class="card">
+        <div class="sec">إعدادات الاختبار</div>
+        <div class="fg"><label class="fl">اسم الاختبار *</label><input class="fi" id="qz-name" type="text" placeholder="مثال: اختبار الفصل الأول — رياضيات"/></div>
+        <div class="fg"><label class="fl">مرتبط بدرس (اختياري)</label><input class="fi" id="qz-lesson" type="text" placeholder="اسم الدرس..."/></div>
+        <div class="fg"><label class="fl">المادة</label><select class="fs" id="qz-sub"></select></div>
+        <div class="fg"><label class="fl">المرحلة</label>
+          <select class="fs" id="qz-stage" onchange="updateClassOpts('qz-stage','qz-cls')">
+            <option value="primary">ابتدائي</option><option value="prep">إعدادي</option><option value="sec">ثانوي</option>
+          </select>
+        </div>
+        <div class="fg"><label class="fl">الصف</label><select class="fs" id="qz-cls"></select></div>
+        <div class="fg"><label class="fl">مدة الاختبار (دقيقة)</label><input class="fi" id="qz-dur" type="number" value="60"/></div>
+      </div>
+      <div class="card" id="qzQsContainer">
+        <div class="sec">الأسئلة <span id="qzQCount" style="background:var(--acc);color:var(--p);border-radius:20px;padding:1px 10px;font-size:13px">0</span></div>
+        <div id="qzQList"></div>
+        <button class="btn btn-a" onclick="showAddQModal()">+ إضافة سؤال</button>
+      </div>
+      <button class="btn btn-pu" onclick="saveQuiz()">📝 نشر الاختبار</button>
+      <div class="watermark">© منصة نور | <span>حسن أحمد عز</span></div>
+    </div>
+  </div>
+
+  <!-- ANALYTICS -->
+  <div id="th-analytics" style="display:none;flex-direction:column;height:100%">
+    <div class="topbar" style="background:linear-gradient(135deg,#3b0764,#4c1d95)"><div class="back-btn" onclick="tchTab('home')">←</div><div class="tb-title">التحليلات</div><div class="tb-logo">📊</div></div>
+    <div class="main">
+      <div class="card">
+        <div class="sec">📈 أداء الطلاب بالمادة</div>
+        <div id="analyticsChart"></div>
+      </div>
+      <div class="sg">
+        <div class="sc"><div class="sc-bar" style="background:var(--blue)"></div><div class="sc-num" id="an1">—</div><div class="sc-lbl">معدل عام</div></div>
+        <div class="sc"><div class="sc-bar" style="background:var(--green)"></div><div class="sc-num" id="an2">—</div><div class="sc-lbl">طلاب نشطين</div></div>
+        <div class="sc"><div class="sc-bar" style="background:var(--acc)"></div><div class="sc-num" id="an3">—</div><div class="sc-lbl">اختبارات</div></div>
+        <div class="sc"><div class="sc-bar" style="background:var(--purple)"></div><div class="sc-num" id="an4">—</div><div class="sc-lbl">شهادات</div></div>
+      </div>
+      <div class="watermark">© منصة نور | <span>حسن أحمد عز</span></div>
+    </div>
+  </div>
+
+  <!-- STUDENTS -->
+  <div id="th-students" style="display:none;flex-direction:column;height:100%">
+    <div class="topbar" style="background:linear-gradient(135deg,#3b0764,#4c1d95)"><div class="back-btn" onclick="tchTab('home')">←</div><div class="tb-title">الطلاب</div><div class="tb-logo">🏆</div></div>
+    <div class="main">
+      <div class="sec">🏆 ترتيب الطلاب</div>
+      <div id="tStudentsList"><div class="empty-state"><div class="em-ic">🎓</div><div class="em-txt">لا يوجد طلاب بعد</div></div></div>
+      <div class="watermark">© منصة نور | <span>حسن أحمد عز</span></div>
+    </div>
+  </div>
+
+  <!-- GRADES -->
+  <div id="th-grades" style="display:none;flex-direction:column;height:100%">
+    <div class="topbar" style="background:linear-gradient(135deg,#3b0764,#4c1d95)"><div class="back-btn" onclick="tchTab('home')">←</div><div class="tb-title">التقييمات</div><div class="tb-logo">✏️</div></div>
+    <div class="main">
+      <div class="card">
+        <div class="sec">إضافة تقييم</div>
+        <div class="fg"><label class="fl">ID الطالب *</label><input class="fi" id="gr-id" type="text" placeholder="STU-XXXX"/></div>
+        <div class="fg"><label class="fl">نوع التقييم</label>
+          <select class="fs" id="gr-type"><option>اختبار شهري</option><option>مراجعة</option><option>نشاط صفي</option><option>واجب</option><option>اختبار نهائي</option></select>
+        </div>
+        <div class="fg"><label class="fl">الدرجة (من 100)</label><input class="fi" id="gr-sc" type="number" placeholder="85" min="0" max="100"/></div>
+        <div class="fg"><label class="fl">ملاحظة</label><textarea class="fta" id="gr-note" placeholder="اختياري..."></textarea></div>
+        <button class="btn btn-a btn-sm" onclick="saveGrade()">✅ تسجيل التقييم</button>
+      </div>
+      <div class="sec" style="margin-top:6px">📋 آخر التقييمات</div>
+      <div id="tGradesList"><div class="empty-state"><div class="em-ic">📋</div><div class="em-txt">لا توجد تقييمات بعد</div></div></div>
+      <div class="watermark">© منصة نور | <span>حسن أحمد عز</span></div>
+    </div>
+  </div>
+
+  <!-- TCH NAV -->
+  <div class="bnav" id="tNav" style="background:linear-gradient(90deg,#faf5ff,#fff)">
+    <div class="ni on" onclick="tchTab('home')" style="--c:#7c3aed"><div class="ic">🏠</div><div class="lb">الرئيسية</div></div>
+    <div class="ni" onclick="tchTab('addLesson')"><div class="ic">🎬</div><div class="lb">درس</div></div>
+    <div class="ni" onclick="tchTab('addFile')"><div class="ic">📁</div><div class="lb">ملفات</div></div>
+    <div class="ni" onclick="tchTab('analytics')"><div class="ic">📊</div><div class="lb">تحليلات</div></div>
+    <div class="ni" onclick="tchTab('students')"><div class="ic">🏆</div><div class="lb">الطلاب</div></div>
+  </div>
+</div>
+
+<!-- ADD QUESTION MODAL -->
+<div class="modal-bg" id="addQModal">
+  <div class="cert-box" style="max-width:400px">
+    <div style="background:linear-gradient(135deg,var(--p),var(--blue));padding:16px 20px;color:#fff;display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:16px;font-weight:700">إضافة سؤال</span>
+      <span style="cursor:pointer;font-size:20px" onclick="closeAddQModal()">✕</span>
+    </div>
+    <div style="padding:20px;max-height:70vh;overflow-y:auto">
+      <div class="fg"><label class="fl">نوع السؤال</label>
+        <select class="fs" id="aq-type" onchange="toggleQType()">
+          <option value="mc">اختيار من متعدد</option>
+          <option value="essay">مقالي</option>
+        </select>
+      </div>
+      <div class="fg"><label class="fl">نص السؤال *</label><textarea class="fta" id="aq-q" placeholder="اكتب السؤال هنا..." style="min-height:70px"></textarea></div>
+      <div id="aq-mc-opts">
+        <div class="fg"><label class="fl">✅ الإجابة الصحيحة *</label><input class="fi" id="aq-c" type="text" placeholder="الإجابة الصحيحة"/></div>
+        <div class="fg"><label class="fl">❌ خيار 2</label><input class="fi" id="aq-w1" type="text" placeholder="خيار خاطئ"/></div>
+        <div class="fg"><label class="fl">❌ خيار 3</label><input class="fi" id="aq-w2" type="text" placeholder="خيار خاطئ"/></div>
+        <div class="fg"><label class="fl">❌ خيار 4</label><input class="fi" id="aq-w3" type="text" placeholder="خيار خاطئ"/></div>
+      </div>
+      <button class="btn btn-p" onclick="addQuestion()">+ إضافة السؤال</button>
+    </div>
+  </div>
+</div>
+
+<!-- FIREBASE + APP SCRIPT -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+import { getAuth, signInWithPopup, signInWithRedirect, getRedirectResult, GoogleAuthProvider, signOut as fbSignOut, onAuthStateChanged }
+  from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+import { getFirestore, collection, doc, setDoc, addDoc, getDoc, getDocs, query, where, orderBy, onSnapshot, serverTimestamp, deleteDoc, updateDoc }
+  from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+import { getStorage, ref, uploadBytesResumable, getDownloadURL, deleteObject }
+  from "https://www.gstatic.com/firebasejs/11.0.0/firebase-storage.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC3oATriUEoNrSKv8nlEezDAP5za3Wb6BI",
+  authDomain: "hassan-48b9c.firebaseapp.com",
+  projectId: "hassan-48b9c",
+  storageBucket: "hassan-48b9c.firebasestorage.app",
+  messagingSenderId: "160114301355",
+  appId: "1:160114301355:web:d350e2dfc5d4fdfc195aee",
+  measurementId: "G-JKXR87B8M8"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const storage = getStorage(app);
+const gprov = new GoogleAuthProvider();
+
+// ===== SUBJECTS BY STAGE =====
+const SUBJECTS = {
+  primary: ['لغة عربية','رياضيات','علوم','دراسات اجتماعية','تربية دينية','لغة إنجليزية'],
+  prep:    ['لغة عربية','رياضيات','علوم','دراسات اجتماعية','تربية دينية','لغة إنجليزية','تاريخ','جغرافيا'],
+  sec:     ['لغة عربية','رياضيات','فيزياء','كيمياء','أحياء','جيولوجيا','تاريخ','جغرافيا','فلسفة','علم نفس','لغة إنجليزية','لغة فرنسية','تربية دينية']
+};
+const CLASSES = {
+  primary: ['الصف الأول','الصف الثاني','الصف الثالث','الصف الرابع','الصف الخامس','الصف السادس'],
+  prep:    ['الصف الأول الإعدادي','الصف الثاني الإعدادي','الصف الثالث الإعدادي'],
+  sec:     ['الصف الأول الثانوي','الصف الثاني الثانوي','الصف الثالث الثانوي']
+};
+const STAGE_AR = {primary:'ابتدائي',prep:'إعدادي',sec:'ثانوي'};
+
+// ===== STATE =====
+let curUser = null, curRole = '', curQuiz = null, qzQuestions = [], qzIdx = 0, qzCorrect = 0, qzAnswered = false;
+let pendingFile = null, newQzQuestions = [];
+
+// ===== HELPERS =====
+function show(id){ document.querySelectorAll('.scr').forEach(s=>{s.classList.remove('on');s.style.display='none'}); const el=document.getElementById(id); el.style.display='flex'; el.classList.add('on'); }
+function loading(v){ document.getElementById('loader').classList.toggle('on',v); }
+let nTimer;
+window.notify = function(msg,type='ok'){
+  const n=document.getElementById('notif');
+  document.getElementById('nIcon').textContent = type==='err'?'❌':type==='warn'?'⚠️':'✅';
+  document.getElementById('nText').textContent = msg;
+  n.classList.add('on'); clearTimeout(nTimer); nTimer=setTimeout(()=>n.classList.remove('on'),3000);
+};
+function el(id){ return document.getElementById(id); }
+function fillSelect(selId, opts){ const s=el(selId); s.innerHTML=opts.map(o=>`<option value="${o}">${o}</option>`).join(''); }
+
+window.updateClassOpts = function(stageId, clsId){
+  const stage = el(stageId).value;
+  fillSelect(clsId, CLASSES[stage]||[]);
+};
+
+function populateSubjectSelects(){
+  ['ln-sub','fi-sub','qz-sub'].forEach(id=>{
+    const stageEl = el(id.replace('sub','stage'));
+    const stage = stageEl ? stageEl.value : 'sec';
+    fillSelect(id, SUBJECTS[stage]||SUBJECTS.sec);
+  });
+  ['ln-stage','fi-stage','qz-stage'].forEach(id=>{
+    const clsId = id.replace('stage','cls');
+    updateClassOpts(id, clsId);
+  });
+}
+
+// Watch stage changes to update subjects
+['ln','fi','qz'].forEach(prefix=>{
+  setTimeout(()=>{
+    const stEl = el(`${prefix}-stage`);
+    if(stEl) stEl.addEventListener('change', ()=>{
+      fillSelect(`${prefix}-sub`, SUBJECTS[stEl.value]||SUBJECTS.sec);
+      updateClassOpts(`${prefix}-stage`,`${prefix}-cls`);
+    });
+  }, 500);
+});
+
+// ===== AUTH =====
+window.goAuth = function(role){
+  curRole = role;
+  const isTeacher = role==='teacher';
+  el('authCard').innerHTML = `
+    <div class="auth-icon">${isTeacher?'🔐':'🪪'}</div>
+    <div class="auth-title">${isTeacher?'دخول المدرس':'دخول الطالب'}</div>
+    <div class="auth-desc">${isTeacher?'سجّل دخولك بجوجل أو ببيانات المدرس':'سجّل دخولك بجوجل أو أدخل بياناتك'}</div>
+    <button class="google-btn" onclick="signInGoogle()">
+      <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="G"/>
+      تسجيل الدخول بجوجل
+    </button>
+    <div class="divider"><span>أو</span></div>
+    ${!isTeacher?`
+    <input class="auth-field" id="au-name" type="text" placeholder="اسمك الكامل *"/>
+    <input class="auth-field auth-field-lg" id="au-id" type="text" placeholder="رقم ID" maxlength="8"/>
+    <select class="auth-select" id="au-stage" onchange="window.updateAuthSubjects()">
+      <option value="primary">ابتدائي</option><option value="prep">إعدادي</option><option value="sec">ثانوي</option>
+    </select>
+    <select class="auth-select" id="au-cls"></select>
+    <button class="btn btn-a" onclick="window.loginManual()">دخول →</button>`
+    :`<input class="auth-field" id="au-name" type="text" placeholder="اسمك *"/>
+    <input class="auth-field auth-field-lg" id="au-pass" type="password" placeholder="كلمة السر" maxlength="8"/>
+    <button class="btn btn-a" onclick="window.loginManual()">دخول →</button>`}
+    <div class="auth-back" onclick="window.show('splash')">← رجوع</div>`;
+  show('authScr');
+  setTimeout(()=>{ updateClassOpts('au-stage','au-cls'); }, 100);
+};
+
+window.updateAuthSubjects = function(){
+  const stage = el('au-stage')?.value||'sec';
+  updateClassOpts('au-stage','au-cls');
+};
+
+window.signInGoogle = async function(){
+  loading(true);
+  try {
+    let res;
+    try { res = await signInWithPopup(auth, gprov); }
+    catch(e){ if(e.code==='auth/popup-blocked'){ await signInWithRedirect(auth,gprov); return; } throw e; }
+    const user = res.user;
+    await afterLogin(user);
+  } catch(e){ notify('خطأ في تسجيل الدخول: '+e.message,'err'); }
+  loading(false);
+};
+
+window.loginManual = async function(){
+  const name = el('au-name')?.value.trim();
+  if(!name){ notify('أدخل اسمك','warn'); return; }
+  loading(true);
+  try {
+    if(curRole==='teacher'){
+      const pass = el('au-pass')?.value;
+      const tchDoc = await getDoc(doc(db,'settings','teacher'));
+      const correctPass = tchDoc.exists() ? tchDoc.data().password : '1234';
+      if(pass !== correctPass){ notify('كلمة السر خاطئة','err'); loading(false); return; }
+      curUser = { uid:'teacher_'+Date.now(), displayName:name, email:'', photoURL:null, isManual:true };
+      curRole = 'teacher';
+      await setupTeacher();
+    } else {
+      const rawId = el('au-id')?.value.trim();
+      const stage = el('au-stage')?.value||'sec';
+      const cls = el('au-cls')?.value||'';
+      if(!rawId){ notify('أدخل رقم الـ ID','warn'); loading(false); return; }
+      const stuId = 'STU-'+rawId.padStart(4,'0');
+      curUser = { uid: stuId, displayName:name, email:'', photoURL:null, isManual:true, stuId, stage, cls };
+      curRole = 'student';
+      const stuRef = doc(db,'students',stuId);
+      const existing = await getDoc(stuRef);
+      if(!existing.exists()){
+        await setDoc(stuRef,{ name, stuId, stage, cls, createdAt:serverTimestamp(), lessonsWatched:0, quizzesDone:0, avgScore:0, certs:0 });
+      } else {
+        curUser = { ...curUser, ...existing.data() };
+      }
+      await setupStudent();
+    }
+  } catch(e){ notify('خطأ: '+e.message,'err'); }
+  loading(false);
+};
+
+async function afterLogin(user){
+  curUser = user;
+  const userDoc = await getDoc(doc(db,'users',user.uid));
+  if(userDoc.exists() && userDoc.data().role === 'teacher'){
+    curRole = 'teacher';
+    await setupTeacher();
+  } else if(curRole==='teacher'){
+    await setDoc(doc(db,'users',user.uid),{ role:'teacher', name:user.displayName, email:user.email, createdAt:serverTimestamp() });
+    await setupTeacher();
+  } else {
+    curRole = 'student';
+    const stuRef = doc(db,'students',user.uid);
+    const existing = await getDoc(stuRef);
+    if(!existing.exists()){
+      const stuId = 'STU-'+String(Date.now()).slice(-4);
+      await setDoc(stuRef,{ name:user.displayName, stuId, stage:'sec', cls:'', createdAt:serverTimestamp(), lessonsWatched:0, quizzesDone:0, avgScore:0, certs:0, photoURL:user.photoURL||'' });
+      curUser = { ...curUser, stuId };
+    } else {
+      curUser = { ...curUser, ...existing.data() };
+    }
+    await setDoc(doc(db,'users',user.uid),{ role:'student', name:user.displayName },{ merge:true });
+    await setupStudent();
+  }
+}
+
+onAuthStateChanged(auth, async user=>{
+  if(user && !curUser){
+    loading(true);
+    const ud = await getDoc(doc(db,'users',user.uid));
+    if(ud.exists()){
+      curRole = ud.data().role||'student';
+      curUser = user;
+      if(curRole==='teacher') await setupTeacher();
+      else { const sd=await getDoc(doc(db,'students',user.uid)); if(sd.exists()) curUser={...curUser,...sd.data()}; await setupStudent(); }
+    }
+    loading(false);
+  }
+});
+
+// ===== STUDENT SETUP =====
+async function setupStudent(){
+  const u = curUser;
+  const name = u.displayName||u.name||'طالب';
+  const stuId = u.stuId||u.uid;
+  const initials = name[0];
+  ['sAv','sAv2','sAv3','sAv4'].forEach(id=>{ const av=el(id); if(av){ if(u.photoURL){ av.innerHTML=`<img src="${u.photoURL}" alt="">`; } else { av.textContent=initials; } } });
+  el('sHeroName').textContent = name;
+  el('sHeroSub').textContent = (STAGE_AR[u.stage]||'ثانوي') + ' | استمر في التعلم!';
+  el('sHeroId').textContent = '🪪 '+stuId;
+  el('sProfName').textContent = name;
+  el('sProfId').textContent = '🪪 '+stuId;
+  el('spId').textContent = stuId;
+  el('spGrade').textContent = STAGE_AR[u.stage]||'ثانوي';
+  el('spClass').textContent = u.cls||'—';
+  el('spDate').textContent = u.createdAt?.toDate ? u.createdAt.toDate().toLocaleDateString('ar-EG') : new Date().toLocaleDateString('ar-EG');
+  if(el('sProfAv')){ if(u.photoURL){ el('sProfAv').innerHTML=`<img src="${u.photoURL}" alt="" style="width:100%;height:100%;object-fit:cover">`; } else { el('sProfAv').textContent=initials; } }
+  show('stuApp');
+  loadStudentHome();
+  loadLessonTabs();
+  loadStudentStats();
+}
+
+async function loadStudentStats(){
+  const sid = curUser.stuId||curUser.uid;
+  const sd = await getDoc(doc(db,'students',sid));
+  if(!sd.exists()) return;
+  const d = sd.data();
+  el('sst1').textContent = d.lessonsWatched||0;
+  el('sst2').textContent = d.avgScore ? d.avgScore+'%' : '—';
+  el('sst3').textContent = d.quizzesDone||0;
+  el('sst4').textContent = d.certs||0;
+  el('sp1').textContent = d.lessonsWatched||0;
+  el('sp2').textContent = d.quizzesDone||0;
+  el('sp3').textContent = d.avgScore ? d.avgScore+'%' : '—';
+  el('sp4').textContent = d.certs||0;
+  // certs list
+  const certsQ = query(collection(db,'certificates'), where('stuId','==',sid), orderBy('createdAt','desc'));
+  const certsSnap = await getDocs(certsQ);
+  if(certsSnap.empty){ el('spCerts').innerHTML='<div style="text-align:center;color:var(--muted);font-size:13px;padding:10px">لا توجد شهادات بعد</div>'; }
+  else {
+    el('spCerts').innerHTML = certsSnap.docs.map(d=>{ const c=d.data(); return `
+      <div style="display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--border)">
+        <div style="font-size:26px">🏅</div>
+        <div style="flex:1"><div style="font-size:13px;font-weight:700">${c.quizName}</div><div style="font-size:11px;color:var(--muted)">${c.createdAt?.toDate?.().toLocaleDateString('ar-EG')||''} • ${c.pct}% — ${c.grade}</div></div>
+        <button onclick="showCertData('${c.stuName||''}','${c.quizName}','${c.score}','${c.pct}','${c.grade}')" style="background:var(--acc);border:none;border-radius:8px;padding:5px 11px;font-size:11px;font-weight:700;cursor:pointer;font-family:'Cairo',sans-serif;color:var(--p)">عرض</button>
+      </div>`; }).join('');
+  }
+}
+
+async function loadStudentHome(){
+  // Live lessons
+  const liveQ = query(collection(db,'lessons'), where('type','==','live'), orderBy('createdAt','desc'));
+  onSnapshot(liveQ, snap=>{
+    if(snap.empty){ el('sLiveArea').innerHTML='<div class="empty-state"><div class="em-ic">📡</div><div class="em-txt">لا يوجد بث مباشر حالياً</div></div>'; return; }
+    el('sLiveArea').innerHTML = snap.docs.slice(0,2).map(d=>lessonCard(d.data(),'live')).join('');
+  });
+  // Recent recorded
+  const recQ = query(collection(db,'lessons'), where('type','==','recorded'), orderBy('createdAt','desc'));
+  onSnapshot(recQ, snap=>{
+    if(snap.empty){ el('sRecentLessons').innerHTML='<div class="empty-state"><div class="em-ic">🎬</div><div class="em-txt">لا توجد دروس بعد</div></div>'; return; }
+    el('sRecentLessons').innerHTML = snap.docs.slice(0,4).map(d=>lessonCard(d.data(),'recorded')).join('');
+  });
+}
+
+function lessonCard(d, type){
+  const colors = ['linear-gradient(135deg,#1a3c5e,#2563eb)','linear-gradient(135deg,#065f46,#059669)','linear-gradient(135deg,#4c1d95,#7c3aed)','linear-gradient(135deg,#92400e,#d97706)','linear-gradient(135deg,#7f1d1d,#e84545)'];
+  const icons = ['📐','🔬','📖','⚛️','🗺','🧪','📡'];
+  const ci = Math.abs(hashStr(d.title||''))%colors.length;
+  const ii = Math.abs(hashStr(d.subject||''))%icons.length;
+  const badge = type==='live' ? `<div class="badge b-live"><span class="live-dot"></span>مباشر</div>` : `<div class="badge b-rec">مسجل</div>`;
+  return `<div class="item" onclick="openLesson('${encodeURIComponent(d.url||'')}','${d.id||''}')">
+    <div class="item-thumb" style="background:${colors[ci]}">${icons[ii]}</div>
+    <div class="item-info">
+      <div class="item-sub">${d.subject||''} | ${d.cls||''}</div>
+      <div class="item-title">${d.title||''}</div>
+      <div class="item-meta"><span>⏱ ${d.duration||'—'}</span><span>📚 ${STAGE_AR[d.stage]||''}</span></div>
+    </div>${badge}</div>`;
+}
+
+function hashStr(s){ let h=0; for(let i=0;i<s.length;i++) h=(h<<5)-h+s.charCodeAt(i); return h; }
+
+async function loadLessonTabs(){
+  el('sTabs').innerHTML = '';
+  ['الكل','مباشر','مسجل','ابتدائي','إعدادي','ثانوي'].forEach((t,i)=>{
+    const b=document.createElement('button');
+    b.className='tab'+(i===0?' on':'');
+    b.textContent=t;
+    b.onclick=()=>{ el('sTabs').querySelectorAll('.tab').forEach(x=>x.classList.remove('on')); b.classList.add('on'); loadLessonsByFilter(t); };
+    el('sTabs').appendChild(b);
+  });
+  loadLessonsByFilter('الكل');
+}
+
+async function loadLessonsByFilter(filter){
+  let q;
+  if(filter==='الكل') q=query(collection(db,'lessons'),orderBy('createdAt','desc'));
+  else if(filter==='مباشر') q=query(collection(db,'lessons'),where('type','==','live'),orderBy('createdAt','desc'));
+  else if(filter==='مسجل') q=query(collection(db,'lessons'),where('type','==','recorded'),orderBy('createdAt','desc'));
+  else {
+    const stageMap={'ابتدائي':'primary','إعدادي':'prep','ثانوي':'sec'};
+    q=query(collection(db,'lessons'),where('stage','==',stageMap[filter]),orderBy('createdAt','desc'));
+  }
+  const snap=await getDocs(q);
+  if(snap.empty){ el('sLessonsArea').innerHTML='<div class="empty-state"><div class="em-ic">🎬</div><div class="em-txt">لا توجد دروس</div></div>'; return; }
+  el('sLessonsArea').innerHTML = snap.docs.map(d=>{ const dd={...d.data(),id:d.id}; return lessonCard(dd,dd.type); }).join('');
+}
+
+window.filterFiles = async function(btn, type){
+  btn.closest('.tabs').querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  let q;
+  if(type==='all') q=query(collection(db,'files'),orderBy('createdAt','desc'));
+  else q=query(collection(db,'files'),where('fileType','==',type),orderBy('createdAt','desc'));
+  const snap=await getDocs(q);
+  if(snap.empty){ el('sFilesArea').innerHTML='<div class="empty-state"><div class="em-ic">📚</div><div class="em-txt">لا توجد ملفات</div></div>'; return; }
+  const icons={book:'📘',review:'📝',exam:'📄',note:'📋'};
+  const colors={book:'#dbeafe',review:'#dcfce7',exam:'#fef3c7',note:'#ede9fe'};
+  el('sFilesArea').innerHTML = snap.docs.map(d=>{ const f=d.data(); return `
+    <div class="file-item" onclick="openFile('${encodeURIComponent(f.url||f.driveUrl||'')}')">
+      <div class="file-ic" style="background:${colors[f.fileType]||'#f0f4f8'}">${icons[f.fileType]||'📄'}</div>
+      <div style="flex:1;min-width:0">
+        <div class="file-name">${f.name||'ملف'}</div>
+        <div class="file-meta">${f.subject||''} • ${STAGE_AR[f.stage]||''} • ${f.cls||''}</div>
+      </div>
+      <div class="badge ${f.fileType==='book'?'b-book':f.fileType==='exam'?'b-exam':'b-new'}">${f.fileType==='book'?'كتاب':f.fileType==='review'?'مراجعة':f.fileType==='exam'?'امتحان':'ملزمة'}</div>
+    </div>`; }).join('');
+};
+
+window.openFile = function(encodedUrl){
+  const url = decodeURIComponent(encodedUrl);
+  if(!url){ notify('لا يوجد رابط للملف','warn'); return; }
+  window.open(url,'_blank');
+};
+
+window.openLesson = async function(encodedUrl, lessonId){
+  const url = decodeURIComponent(encodedUrl);
+  if(url) window.open(url,'_blank');
+  if(lessonId){
+    const sid = curUser.stuId||curUser.uid;
+    const sRef = doc(db,'students',sid);
+    const sd = await getDoc(sRef);
+    const cur = sd.exists() ? (sd.data().lessonsWatched||0) : 0;
+    await updateDoc(sRef,{ lessonsWatched: cur+1 });
+    el('sst1').textContent = cur+1;
+  }
+};
+
+// ===== QUIZ (STUDENT) =====
+window.stuTab = function(t){
+  ['home','lessons','files','quiz','profile'].forEach(tab=>{
+    const e=el('sh-'+tab); if(e) e.style.display='none';
+  });
+  const target=el('sh-'+t); if(target){ target.style.display='flex'; }
+  el('sNav').querySelectorAll('.ni').forEach((ni,i)=>{
+    ni.classList.toggle('on',['home','lessons','files','quiz','profile'][i]===t);
+  });
+  if(t==='quiz') loadQuizList();
+  if(t==='files') filterFiles(el('sFileTabs').querySelector('.tab.on')||el('sFileTabs').querySelector('.tab'),'all');
+  if(t==='profile') loadStudentStats();
+};
+
+async function loadQuizList(){
+  const snap=await getDocs(query(collection(db,'quizzes'),orderBy('createdAt','desc')));
+  if(snap.empty){ el('sQuizList').innerHTML='<div class="empty-state"><div class="em-ic">📝</div><div class="em-txt">لا توجد اختبارات بعد</div></div>'; }
+  else { el('sQuizList').innerHTML=snap.docs.map(d=>{ const q=d.data(); return `
+    <div class="card" style="cursor:pointer" onclick="window.startQuiz('${d.id}')">
+      <div style="display:flex;align-items:center;gap:11px">
+        <div style="font-size:34px">📝</div>
+        <div style="flex:1">
+          <div style="font-size:14px;font-weight:700;margin-bottom:3px">${q.name||'اختبار'}</div>
+          <div style="font-size:11px;color:var(--muted)">${q.questions?.length||0} سؤال • ${q.duration||60} دقيقة • ${STAGE_AR[q.stage]||''}</div>
+        </div>
+        <div class="badge b-new">جديد</div>
+      </div>
+    </div>`; }).join(''); }
+  // history
+  const sid=curUser.stuId||curUser.uid;
+  const hSnap=await getDocs(query(collection(db,'quizResults'),where('stuId','==',sid),orderBy('createdAt','desc')));
+  if(hSnap.empty){ el('sQuizHistory').innerHTML='<div class="empty-state"><div class="em-ic">📊</div><div class="em-txt">لم تجرِ أي اختبار بعد</div></div>'; }
+  else { el('sQuizHistory').innerHTML=hSnap.docs.map(d=>{ const r=d.data(); return `
+    <div class="rank-item" style="cursor:default">
+      <div style="font-size:22px">📝</div>
+      <div style="flex:1"><div style="font-size:13px;font-weight:700">${r.quizName||'اختبار'}</div><div style="font-size:11px;color:var(--muted)">${r.createdAt?.toDate?.().toLocaleDateString('ar-EG')||''}</div></div>
+      <div style="font-size:15px;font-weight:900;color:${r.pct>=85?'var(--green)':r.pct>=60?'var(--acc)':'var(--red)'}">${r.pct}%</div>
+    </div>`; }).join(''); }
+}
+
+window.startQuiz = async function(quizId){
+  loading(true);
+  const qDoc = await getDoc(doc(db,'quizzes',quizId));
+  if(!qDoc.exists()){ notify('الاختبار غير موجود','err'); loading(false); return; }
+  curQuiz = { id:quizId, ...qDoc.data() };
+  qzQuestions = curQuiz.questions||[];
+  qzIdx = 0; qzCorrect = 0; qzAnswered = false;
+  el('qa-title').textContent = 'اختبار: '+(curQuiz.name||'');
+  el('qa-tot').textContent = qzQuestions.length;
+  show('quizActive');
+  loadQQuestion();
+  loading(false);
+};
+
+function loadQQuestion(){
+  const total=qzQuestions.length;
+  const q=qzQuestions[qzIdx];
+  el('qa-num').textContent = qzIdx+1;
+  el('qa-bar').style.width = ((qzIdx+1)/total*100)+'%';
+  el('qa-sc').textContent = '✅'+qzCorrect+' ❌'+(qzIdx-qzCorrect);
+  el('qa-res').style.display='none';
+  el('qa-next').style.display='block';
+  qzAnswered=false;
+  if(q.type==='essay'){
+    el('qa-mc').style.display='none'; el('qa-essay').style.display='block';
+    el('qa-eq').textContent=q.text; el('qa-eans').value='';
+    el('qa-tag').textContent='سؤال مقالي '+(qzIdx+1)+' من '+total;
+  } else {
+    el('qa-mc').style.display='block'; el('qa-essay').style.display='none';
+    el('qa-tag').textContent='سؤال اختياري '+(qzIdx+1)+' من '+total;
+    el('qa-q').textContent=q.text;
+    const choices=[q.correct,...(q.wrong||[])].sort(()=>Math.random()-.5);
+    const letters=['أ','ب','ج','د'];
+    el('qa-choices').innerHTML=choices.map((c,i)=>`<button class="choice" onclick="window.pickChoice(this,'${encodeURIComponent(c)}','${encodeURIComponent(q.correct)}')">${letters[i]}) ${c}</button>`).join('');
+  }
+}
+
+window.pickChoice = function(btn, encoded, correctEnc){
+  if(qzAnswered) return;
+  qzAnswered=true;
+  const chosen=decodeURIComponent(encoded), correct=decodeURIComponent(correctEnc);
+  if(chosen===correct){ btn.classList.add('cor'); qzCorrect++; notify('✅ إجابة صحيحة!'); }
+  else {
+    btn.classList.add('wrg');
+    el('qa-choices').querySelectorAll('.choice').forEach(b=>{ if(b.textContent.includes(correct)) b.classList.add('cor'); });
+    notify('❌ إجابة خاطئة!');
+  }
+  el('qa-sc').textContent='✅'+qzCorrect+' ❌'+(qzIdx+1-qzCorrect);
+};
+
+window.nextQ = function(){
+  const q=qzQuestions[qzIdx];
+  if(q.type!=='essay' && !qzAnswered){ notify('اختر إجابة أولاً','warn'); return; }
+  qzIdx++;
+  if(qzIdx>=qzQuestions.length){ showQuizResult(); return; }
+  loadQQuestion();
+};
+
+async function showQuizResult(){
+  const mc=qzQuestions.filter(q=>q.type!=='essay').length||qzQuestions.length;
+  const pct=mc>0?Math.round(qzCorrect/mc*100):100;
+  const grade=pct>=90?'ممتاز':pct>=75?'جيد جداً':pct>=60?'جيد':'مقبول';
+  const icon=pct>=90?'🏆':pct>=75?'🥇':pct>=60?'🎉':'📚';
+  el('qa-mc').style.display='none'; el('qa-essay').style.display='none'; el('qa-next').style.display='none';
+  el('qa-res').style.display='block';
+  el('r-ic').textContent=icon; el('r-title').textContent=pct>=85?'أداء رائع!':pct>=60?'كويس، استمر!':'راجع المادة مرة ثانية';
+  el('r-score').textContent=qzCorrect+'/'+mc; el('r-msg').textContent='نسبة النجاح '+pct+'% — تقدير '+grade;
+  const sid=curUser.stuId||curUser.uid;
+  const resData={ stuId:sid, stuName:curUser.displayName||curUser.name||'', quizId:curQuiz.id, quizName:curQuiz.name||'', score:qzCorrect, total:mc, pct, grade, createdAt:serverTimestamp() };
+  await addDoc(collection(db,'quizResults'),resData);
+  if(pct>=60){
+    await addDoc(collection(db,'certificates'),{ ...resData });
+    const sRef=doc(db,'students',sid);
+    const sd=await getDoc(sRef);
+    if(sd.exists()){
+      const old=sd.data();
+      const newAvg=Math.round(((old.avgScore||0)*(old.quizzesDone||0)+pct)/((old.quizzesDone||0)+1));
+      await updateDoc(sRef,{ quizzesDone:(old.quizzesDone||0)+1, avgScore:newAvg, certs:(old.certs||0)+1 });
+    }
+  }
+}
+
+window.openCert = function(){
+  if(!curQuiz) return;
+  const mc=qzQuestions.filter(q=>q.type!=='essay').length||qzQuestions.length;
+  const pct=mc>0?Math.round(qzCorrect/mc*100):100;
+  const grade=pct>=90?'ممتاز':pct>=75?'جيد جداً':pct>=60?'جيد':'مقبول';
+  showCertData(curUser.displayName||curUser.name||'', curQuiz.name||'', qzCorrect+'/'+mc, pct+'%', grade);
+};
+window.showCertData = function(name,lesson,score,pct,grade){
+  el('cStu').textContent=name; el('cLesson').textContent='لإتمامه اختبار: '+lesson;
+  el('cScore').textContent=score; el('cPct').textContent=pct; el('cGrade').textContent=grade;
+  el('certModal').classList.add('on');
+};
+window.closeCert=()=>el('certModal').classList.remove('on');
+window.printCert=()=>window.print();
+
+// ===== TEACHER SETUP =====
+async function setupTeacher(){
+  const name=curUser.displayName||curUser.name||'المدرس';
+  el('tHeroName').textContent=name;
+  const av=el('tAv'); if(curUser.photoURL){ av.innerHTML=`<img src="${curUser.photoURL}" alt="" style="width:100%;height:100%;object-fit:cover">`; } else { av.textContent=name[0]; }
+  el('tNav').querySelectorAll('.ni').forEach(n=>{ n.style.setProperty('--c-active','#7c3aed'); });
+  show('tchApp');
+  populateSubjectSelects();
+  loadTeacherStats();
+  loadGradesList();
+  loadStudentsList();
+  loadAnalytics();
+}
+
+async function loadTeacherStats(){
+  const [stuSnap,lesSnap,filSnap,qzSnap]=await Promise.all([
+    getDocs(collection(db,'students')),
+    getDocs(collection(db,'lessons')),
+    getDocs(collection(db,'files')),
+    getDocs(collection(db,'quizzes'))
+  ]);
+  el('tStuN').textContent=stuSnap.size;
+  el('tLesN').textContent=lesSnap.size;
+  el('tFilN').textContent=filSnap.size;
+  el('tQzN').textContent=qzSnap.size;
+}
+
+async function loadAnalytics(){
+  const resSnap=await getDocs(collection(db,'quizResults'));
+  if(resSnap.empty){ el('analyticsChart').innerHTML='<div class="empty-state"><div class="em-ic">📊</div><div class="em-txt">لا توجد بيانات بعد</div></div>'; return; }
+  const subjectScores={};
+  resSnap.forEach(d=>{ const r=d.data(); if(r.quizName){ const k=r.quizName.split('—')[0].trim()||'عام'; if(!subjectScores[k]) subjectScores[k]=[]; subjectScores[k].push(r.pct); } });
+  const colors=['linear-gradient(90deg,#2563eb,#60a5fa)','linear-gradient(90deg,#059669,#34d399)','linear-gradient(90deg,#d97706,#fcd34d)','linear-gradient(90deg,#7c3aed,#c4b5fd)','linear-gradient(90deg,#e84545,#fca5a5)'];
+  let ci=0; let html='';
+  for(const [sub,scores] of Object.entries(subjectScores).slice(0,6)){
+    const avg=Math.round(scores.reduce((a,b)=>a+b,0)/scores.length);
+    html+=`<div class="chart-row"><div class="chart-lbl">${sub.slice(0,6)}</div><div class="chart-bg"><div class="chart-fill" style="width:${avg}%;background:${colors[ci%colors.length]}">${avg}%</div></div><div class="chart-val">${avg}%</div></div>`;
+    ci++;
+  }
+  el('analyticsChart').innerHTML=html||'<div class="empty-state"><div class="em-txt">لا توجد بيانات كافية</div></div>';
+  const totalAvg=resSnap.docs.length?Math.round(resSnap.docs.reduce((a,d)=>a+(d.data().pct||0),0)/resSnap.docs.length):0;
+  const stuSnap=await getDocs(collection(db,'students'));
+  const certSnap=await getDocs(collection(db,'certificates'));
+  el('an1').textContent=totalAvg+'%'; el('an2').textContent=stuSnap.size; el('an3').textContent=resSnap.size; el('an4').textContent=certSnap.size;
+}
+
+async function loadStudentsList(){
+  const snap=await getDocs(query(collection(db,'students'),orderBy('avgScore','desc')));
+  if(snap.empty){ el('tStudentsList').innerHTML='<div class="empty-state"><div class="em-ic">🎓</div><div class="em-txt">لا يوجد طلاب بعد</div></div>'; return; }
+  const ranks=['r1','r2','r3'];
+  el('tStudentsList').innerHTML=snap.docs.map((d,i)=>{ const s=d.data(); return `
+    <div class="rank-item">
+      <div class="rn ${ranks[i]||'rN'}">${i+1}</div>
+      <div style="flex:1"><div style="font-size:13px;font-weight:700">${s.name||'طالب'}</div><div style="font-size:11px;color:var(--muted)">${s.stuId||d.id}</div></div>
+      <div style="font-size:15px;font-weight:900;color:${(s.avgScore||0)>=85?'var(--green)':(s.avgScore||0)>=60?'var(--acc)':'var(--red)'}">${s.avgScore||0}%</div>
+    </div>`; }).join('');
+}
+
+window.saveLesson = async function(){
+  const title=el('ln-t').value.trim(), url=el('ln-url').value.trim();
+  if(!title||!url){ notify('أدخل العنوان والرابط','warn'); return; }
+  loading(true);
+  try {
+    await addDoc(collection(db,'lessons'),{
+      title, subject:el('ln-sub').value, stage:el('ln-stage').value, cls:el('ln-cls').value,
+      type:el('ln-type').value, url, desc:el('ln-desc').value, createdAt:serverTimestamp(), teacherId:curUser.uid
+    });
+    notify('🚀 تم نشر الدرس: '+title);
+    el('ln-t').value=''; el('ln-url').value=''; el('ln-desc').value='';
+    loadTeacherStats();
+  } catch(e){ notify('خطأ: '+e.message,'err'); }
+  loading(false);
+};
+
+// FILE UPLOAD
+let selectedFile=null;
+window.handleFileSelect = function(input){
+  if(input.files[0]){
+    selectedFile=input.files[0];
+    el('upFileName').textContent='📄 '+selectedFile.name;
+    if(!el('fi-name').value) el('fi-name').value=selectedFile.name.replace(/\.[^.]+$/,'');
+  }
+};
+
+window.saveFile = async function(){
+  const name=el('fi-name').value.trim(), driveUrl=el('fi-url').value.trim();
+  if(!name){ notify('أدخل اسم الملف','warn'); return; }
+  if(!selectedFile && !driveUrl){ notify('ارفع ملف أو أدخل رابط Drive','warn'); return; }
+  loading(true);
+  try {
+    let fileUrl=driveUrl;
+    if(selectedFile){
+      el('upProg').style.display='block';
+      const sRef=ref(storage,'files/'+Date.now()+'_'+selectedFile.name);
+      const task=uploadBytesResumable(sRef,selectedFile);
+      fileUrl=await new Promise((res,rej)=>{
+        task.on('state_changed',snap=>{ el('upBar').style.width=(snap.bytesTransferred/snap.totalBytes*100)+'%'; },rej,async()=>{ res(await getDownloadURL(task.snapshot.ref)); });
+      });
+      el('upProg').style.display='none';
+    }
+    await addDoc(collection(db,'files'),{
+      name, fileType:el('fi-type').value, subject:el('fi-sub').value,
+      stage:el('fi-stage').value, cls:el('fi-cls').value, url:fileUrl, driveUrl, createdAt:serverTimestamp(), teacherId:curUser.uid
+    });
+    notify('📁 تم رفع الملف: '+name);
+    el('fi-name').value=''; el('fi-url').value=''; selectedFile=null; el('upFileName').textContent='';
+    loadTeacherStats();
+  } catch(e){ notify('خطأ: '+e.message,'err'); }
+  loading(false);
+};
+
+// QUIZ BUILDER
+window.showAddQModal=()=>{ el('addQModal').classList.add('on'); el('aq-q').value=''; el('aq-c').value=''; el('aq-w1').value=''; el('aq-w2').value=''; el('aq-w3').value=''; };
+window.closeAddQModal=()=>el('addQModal').classList.remove('on');
+window.toggleQType=function(){ const isMC=el('aq-type').value==='mc'; el('aq-mc-opts').style.display=isMC?'block':'none'; };
+
+window.addQuestion=function(){
+  const type=el('aq-type').value, text=el('aq-q').value.trim();
+  if(!text){ notify('أدخل نص السؤال','warn'); return; }
+  const q={type,text};
+  if(type==='mc'){
+    const correct=el('aq-c').value.trim();
+    if(!correct){ notify('أدخل الإجابة الصحيحة','warn'); return; }
+    q.correct=correct; q.wrong=[el('aq-w1').value,el('aq-w2').value,el('aq-w3').value].filter(Boolean);
+  }
+  newQzQuestions.push(q);
+  el('qzQCount').textContent=newQzQuestions.length;
+  el('qzQList').innerHTML=newQzQuestions.map((q,i)=>`
+    <div style="display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--border)">
+      <div style="font-size:18px">${q.type==='mc'?'🔵':'✏️'}</div>
+      <div style="flex:1;font-size:13px;font-weight:600">${q.text.slice(0,50)}${q.text.length>50?'...':''}</div>
+      <button onclick="window.removeQ(${i})" style="background:none;border:1px solid #fecaca;color:var(--red);border-radius:7px;padding:3px 9px;font-size:11px;cursor:pointer;font-family:'Cairo',sans-serif">حذف</button>
+    </div>`).join('');
+  closeAddQModal(); notify('✅ تم إضافة السؤال');
+};
+
+window.removeQ=function(i){ newQzQuestions.splice(i,1); window.addQuestion.call({skip:true}); el('qzQCount').textContent=newQzQuestions.length; el('qzQList').innerHTML=newQzQuestions.map((q,j)=>`<div style="display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--border)"><div style="font-size:18px">${q.type==='mc'?'🔵':'✏️'}</div><div style="flex:1;font-size:13px;font-weight:600">${q.text.slice(0,50)}</div><button onclick="window.removeQ(${j})" style="background:none;border:1px solid #fecaca;color:var(--red);border-radius:7px;padding:3px 9px;font-size:11px;cursor:pointer;font-family:'Cairo',sans-serif">حذف</button></div>`).join(''); };
+
+window.saveQuiz=async function(){
+  const name=el('qz-name').value.trim();
+  if(!name){ notify('أدخل اسم الاختبار','warn'); return; }
+  if(!newQzQuestions.length){ notify('أضف أسئلة أولاً','warn'); return; }
+  loading(true);
+  try {
+    await addDoc(collection(db,'quizzes'),{
+      name, lessonName:el('qz-lesson').value, subject:el('qz-sub').value,
+      stage:el('qz-stage').value, cls:el('qz-cls').value, duration:parseInt(el('qz-dur').value)||60,
+      questions:newQzQuestions, createdAt:serverTimestamp(), teacherId:curUser.uid
+    });
+    notify('📝 تم نشر الاختبار: '+name);
+    el('qz-name').value=''; el('qz-lesson').value=''; newQzQuestions=[];
+    el('qzQList').innerHTML=''; el('qzQCount').textContent='0';
+    loadTeacherStats();
+  } catch(e){ notify('خطأ: '+e.message,'err'); }
+  loading(false);
+};
+
+window.saveGrade=async function(){
+  const id=el('gr-id').value.trim(), score=parseInt(el('gr-sc').value);
+  if(!id||isNaN(score)){ notify('أدخل ID الطالب والدرجة','warn'); return; }
+  loading(true);
+  try {
+    await addDoc(collection(db,'grades'),{
+      stuId:id, score, type:el('gr-type').value, note:el('gr-note').value,
+      teacherId:curUser.uid, createdAt:serverTimestamp()
+    });
+    notify('✅ تم تسجيل الدرجة للطالب '+id);
+    el('gr-id').value=''; el('gr-sc').value=''; el('gr-note').value='';
+    loadGradesList();
+  } catch(e){ notify('خطأ: '+e.message,'err'); }
+  loading(false);
+};
+
+async function loadGradesList(){
+  const snap=await getDocs(query(collection(db,'grades'),orderBy('createdAt','desc')));
+  if(snap.empty){ el('tGradesList').innerHTML='<div class="empty-state"><div class="em-ic">📋</div><div class="em-txt">لا توجد تقييمات بعد</div></div>'; return; }
+  el('tGradesList').innerHTML=snap.docs.slice(0,20).map(d=>{ const g=d.data(); return `
+    <div class="rank-item">
+      <div style="font-size:22px">📋</div>
+      <div style="flex:1"><div style="font-size:13px;font-weight:700">${g.stuId}</div><div style="font-size:11px;color:var(--muted)">${g.type} • ${g.createdAt?.toDate?.().toLocaleDateString('ar-EG')||''}</div>${g.note?`<div style="font-size:11px;color:var(--muted)">${g.note}</div>`:''}</div>
+      <div style="font-size:15px;font-weight:900;color:${g.score>=85?'var(--green)':g.score>=60?'var(--acc)':'var(--red)'}">${g.score}%</div>
+    </div>`; }).join('');
+}
+
+window.tchTab=function(t){
+  ['home','addLesson','addFile','addQuiz','analytics','students','grades'].forEach(tab=>{
+    const e=el('th-'+tab); if(e) e.style.display='none';
+  });
+  const target=el('th-'+t); if(target) target.style.display='flex';
+  const navMap=['home','addLesson','addFile','analytics','students'];
+  el('tNav').querySelectorAll('.ni').forEach((ni,i)=>ni.classList.toggle('on',navMap[i]===t));
+  if(t==='analytics') loadAnalytics();
+  if(t==='students') loadStudentsList();
+  if(t==='grades') loadGradesList();
+  if(t==='addLesson'||t==='addFile'||t==='addQuiz') populateSubjectSelects();
+};
+
+window.signOut=async function(){
+  if(!curUser?.isManual) try{ await fbSignOut(auth); }catch(e){}
+  curUser=null; curRole=''; show('splash');
+};
+
+// expose show globally
+window.show=show;
+</script>
+</body>
+</html>
